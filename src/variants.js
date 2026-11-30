@@ -9,6 +9,7 @@ export var variants = {
   circuit: function () { return import('./variants/circuit.js'); },
   citydefense: function () { return import('./variants/citydefense.js'); },
   deadline: function () { return import('./variants/deadline.js'); },
+  digraph: function () { return import('./variants/digraph.js'); },
   drips: function () { return import('./variants/drips.js'); },
   duel: function () { return import('./variants/duel.js'); },
   eyes: function () { return import('./variants/eyes.js'); },
@@ -28,6 +29,7 @@ export var variants = {
   leaves: function () { return import('./variants/leaves.js'); },
   life: function () { return import('./variants/life.js'); },
   lighthouse: function () { return import('./variants/lighthouse.js'); },
+  livestock: function () { return import('./variants/livestock.js'); },
   manger: function () { return import('./variants/manger.js'); },
   menorah: function () { return import('./variants/menorah.js'); },
   newscience: function () { return import('./variants/newscience.js'); },
@@ -50,5 +52,6 @@ export var variants = {
   truchet: function () { return import('./variants/truchet.js'); },
   turkey: function () { return import('./variants/turkey.js'); },
   water: function () { return import('./variants/water.js'); },
+  waves: function () { return import('./variants/waves.js'); },
   windfarm: function () { return import('./variants/windfarm.js'); }
 };

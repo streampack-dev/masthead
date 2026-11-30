@@ -10,6 +10,7 @@ var BLURBS = {
   circuit: 'Fireflies running the traces of a circuit board. Click to send a surge through it.',
   citydefense: 'The old missile-defense game, playing itself, slowly: trails from above, rings bursting, cities falling and rebuilt. Click to fire.',
   deadline: 'A writer at a desk, in the jerky style of cutout animation: frantic typing, thinking, coffee, and now and then a head on the keyboard.',
+  digraph: 'A directed graph turning slowly in space, a dot running along each arrow. Click to add points; past forty it starts over.',
   drips: 'Wet paint in real colours along the top, a drip letting go now and then: fast at first, slowing and thickening to a round bead, and staying. Now and then a bead falls. When the masthead is well painted it fades and starts again. Click to splatter paint.',
   duel: 'Two fencers along the foot of the masthead, lunging, parrying and giving ground, back and forth, forever: no touches, no winner.',
   eyes: 'October: eyes in the dark, opening, blinking, glancing about, and closing again.',
@@ -28,6 +29,7 @@ var BLURBS = {
   lander: 'Lunar Lander, flown by its autopilot: a slow descent, short burns, a gentle landing on the pad.',
   leaves: 'November: leaves swinging from side to side as they fall, piling up along the foot; now and then a gust.',
   lighthouse: 'A lighthouse at night on a rocky headland, its beam turning: swinging out across the sea and sky, flaring as it faces you. Click to swing the beam round to that side.',
+  livestock: 'Sheep and cows grazing in a pasture, taking a few steps and looking up now and then. Click to startle the nearest.',
   manger: 'Christmas: the stable, still, with the child in the manger; above it the star, its light slowly breathing.',
   life: "Conway's Game of Life, reseeded when it settles; about one run in three coloured by each cell's age. Click to plant a pattern.",
   menorah: 'Hanukkah: a menorah, the shamash lit and then the night\'s candles, newest first. Click for a breath of air across the flames.',
@@ -51,6 +53,7 @@ var BLURBS = {
   truchet: 'Quarter-circle tiles winding paths across the masthead, one tile now and then easing round a quarter turn and rewiring them; now and then a glow runs along a path. Click to turn a tile, and its neighbours after it.',
   turkey: 'Thanksgiving Day: the hand turkey, traced round a hand and finished as children draw it.',
   water: 'A still surface, seen from just above, that drops land on now and then. Click to skip a stone.',
+  waves: 'Low swells rolling toward you, cresting softly, never breaking. Click to send a larger swell forward.',
   windfarm: 'Turbines along low hills, each turning at its own pace in a wind that rises and falls.'
 };
 

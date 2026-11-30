@@ -21,6 +21,7 @@ only puts the art on its page and starts the runner.
 | `circuit` | Fireflies running the traces of a circuit board, moving by SVG alone. |
 | `citydefense` | Missile defense playing itself, slowly: trails from above, counter-missiles bursting into rings, cities falling and rebuilt. |
 | `deadline` | A writer at a desk on the left, in the jerky style of cutout animation: frantic typing, thinking, coffee, and now and then a head on the keyboard. |
+| `digraph` | A directed graph turning slowly in space, nearer points and arrows larger; a dot runs along each arrow. A click adds points. |
 | `drips` | Wet paint in real colours along the top edge, a drip letting go now and then: fast at first, slowing and thickening to a round bead, and staying; now and then a bead falls and spots the masthead lower down. When it's well painted the paint fades and a fresh band gathers. The colours are the paint palette (below). |
 | `duel` | Two fencers along the foot of the masthead, lunging, parrying and giving ground, back and forth: no touches, no winner. |
 | `eyes` | October: eyes in the dark, opening, blinking, glancing about, and closing again. |
@@ -40,6 +41,7 @@ only puts the art on its page and starts the runner.
 | `leaves` | November: maple, oak and elm leaves in autumn paints, swinging from side to side as they fall, piling up along the foot; now and then a gust lifts a few. |
 | `life` | Conway's Game of Life, reseeded when it settles. About one run in three colours each cell by its age, newborn to old. |
 | `lighthouse` | A lighthouse at night on a rocky headland at one end, the sea in lines along the foot, the lamp's beam slowly turning; stars come out and the fog lights as the beam passes. |
+| `livestock` | Sheep and cows grazing in a pasture, taking a few steps and looking up now and then. |
 | `manger` | Christmas Eve and Day: the stable at one end, still, with the child in the manger, Mary, Joseph, an ox and a donkey; above it the star, its light slowly breathing. |
 | `menorah` | Hanukkah: a menorah at one end, the shamash lit and then the night's candles, newest first, their flames flickering. |
 | `newscience` | Conway's Game of Life read as bits: every three cells across are an octal digit, drawn as one block in one of eight colours (one bit per colour channel; 000 blank). |
@@ -62,6 +64,7 @@ only puts the art on its page and starts the runner.
 | `truchet` | Truchet tiles: quarter-circle arcs winding paths across the masthead, one tile at a time easing round a quarter turn and rewiring them; now and then a glow runs along a path. |
 | `turkey` | Thanksgiving Day: a pencil traces round a hand, the thumb for the head and the fingers for the tail, then adds the eye, beak, wattle, wing and legs, as children draw it. |
 | `water` | A still surface seen from just above; drops land and their rings spread and cross. |
+| `waves` | Low swells seen from a low angle, rolling toward you and cresting softly; they never break. |
 | `windfarm` | Turbines along low hills, each turning at its own pace in a wind that rises and falls. |
 
 Some are seasonal: they're picked at random only in their windows of the year (in the visitor's
