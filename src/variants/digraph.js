@@ -1,7 +1,8 @@
 /* Digraph: points joined by arrows, a wireframe directed graph turning slowly in space. Nearer
    points and edges are larger and thicker, so depth shows without colour, and a dot runs along
    each edge from source to target. The graph comes from the seed, so ?ambientSeed=<n> replays it.
-   A click adds a few points; past MAX_NODES the graph starts over.
+   A click adds a few points where it lands; past MAX_NODES the graph starts over. The graph is
+   drawn wider than tall, so it spans the masthead rather than sitting behind its middle.
 
    Every step moves every edge, so the drawing is cheap by design: its elements are made once, at
    start, and a step only sets their attributes. Edges, arrowheads and points are each one path per
@@ -11,11 +12,13 @@ var BANDS = 3, WIDTHS = [0.7, 1.1, 1.6], SPIN = 0.004, CAMERA = 3;
 // The axis the graph turns about: mostly upright, tipped toward the reader. Unit length.
 var AXIS = (function () { var a = { x: 0.3, y: 1, z: 0.15 }, l = Math.hypot(a.x, a.y, a.z); return { x: a.x / l, y: a.y / l, z: a.z / l }; })();
 
-function point(rand, near) {
+/* A point in the ball of radius 1.15; or, with [near], within [reach] of it on each axis. A point
+   near a click may fall outside the ball, since a click can land anywhere on the masthead. */
+function point(rand, near, reach, click) {
   for (;;) {
     var p = { x: rand() * 2 - 1, y: rand() * 2 - 1, z: rand() * 2 - 1 };
-    if (near) p = { x: near.x + p.x * 0.4, y: near.y + p.y * 0.4, z: near.z + p.z * 0.4 };
-    if (Math.hypot(p.x, p.y, p.z) <= 1.15) return p;
+    if (near) p = { x: near.x + p.x * reach, y: near.y + p.y * reach, z: near.z + p.z * reach };
+    if (click || Math.hypot(p.x, p.y, p.z) <= 1.15) return p;
   }
 }
 
@@ -44,14 +47,15 @@ export function graph(rand) {
   return { nodes: nodes, edges: edges };
 }
 
-/* [g] with three to five more points, each near an existing one and joined to the graph; or a new
-   graph when that would pass MAX_NODES. */
-export function grow(g, rand) {
+/* [g] with three to five more points, each joined to the graph: close round [at] (a point in
+   space) when given, else each near an existing point. A new graph instead when that would pass
+   MAX_NODES. */
+export function grow(g, rand, at) {
   var add = 3 + Math.floor(rand() * 3);
   if (g.nodes.length + add > MAX_NODES) return graph(rand);
   var nodes = g.nodes.slice(), edges = g.edges.slice();
   for (var k = 0; k < add; k++) {
-    nodes.push(point(rand, nodes[Math.floor(rand() * nodes.length)]));
+    nodes.push(at ? point(rand, at, 0.1, true) : point(rand, nodes[Math.floor(rand() * nodes.length)], 0.4));
     join(edges, nodes.length - 1, rand);
   }
   return { nodes: nodes, edges: edges };
@@ -74,7 +78,7 @@ export function rotate(p, angle) {
    the masthead; [stretch] undoes the host's horizontal stretch. */
 export function project(p, width, height, stretch) {
   var scale = CAMERA / (CAMERA - p.z);
-  var ry = height * 0.38, rx = ry * 2.3 / (stretch || 1);
+  var ry = height * 0.38, rx = width * 0.42 / (stretch || 1);
   return { x: width / 2 + p.x * rx * scale, y: height / 2 + p.y * ry * scale, scale: scale };
 }
 
@@ -131,7 +135,13 @@ export default function digraph(layer, m) {
 
   return {
     interval: 40,
-    poke: function () { g = grow(g, rand); draw(); },
+    poke: function (x, y) {
+      // The point in space under the click, at the centre's depth, turned back to the graph's frame.
+      var flat = project({ x: 1, y: 1, z: 0 }, W, H, m.stretch() || 1);
+      var view = { x: (x - W / 2) / (flat.x - W / 2), y: (y - H / 2) / (flat.y - H / 2), z: 0 };
+      g = grow(g, rand, rotate(view, -angle));
+      draw();
+    },
     step: function () {
       n += 1;
       angle += SPIN;
