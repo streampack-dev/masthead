@@ -63,6 +63,39 @@ describe('digraph', () => {
     assert.ok(resets >= 1, 'never reset');
   });
 
+  it("puts a click's points near where it lands", async () => {
+    const { graph, grow } = await load();
+    const rand = lcg(42);
+    const at = { x: 0.9, y: -0.5, z: 0.2 };
+    const before = graph(rand);
+    const after = grow(before, rand, at);
+    const added = after.nodes.slice(before.nodes.length);
+    assert.ok(added.length >= 3);
+    for (const p of added) assert.ok(Math.hypot(p.x - at.x, p.y - at.y, p.z - at.z) <= 0.5, JSON.stringify(p));
+  });
+
+  it("draws a click's points under the pointer", async () => {
+    const digraph = (await load()).default;
+    const { layer, art } = run(digraph, 50);
+    art.poke(150, 90, 50, 50 * art.interval);
+    // Point centres, from each circle's 'M x-r y a r ...'.
+    const centres = find(layer, 'masthead-digraph-nodes')
+      .flatMap((p) => [...(p.attrs.d || '').matchAll(/M(-?[\d.]+) (-?[\d.]+)a([\d.]+)/g)])
+      .map((c) => ({ x: Number(c[1]) + Number(c[3]), y: Number(c[2]) }));
+    const near = centres.filter((c) => Math.hypot(c.x - 150, c.y - 90) < 80);
+    assert.ok(near.length >= 3, JSON.stringify(centres));
+  });
+
+  it('spreads across the masthead, not only its middle', async () => {
+    const digraph = (await load()).default;
+    for (const seed of [1, 42, 99999]) {
+      const { layer } = run(digraph, 10, { seed });
+      const xs = find(layer, 'masthead-digraph-nodes')
+        .flatMap((p) => [...(p.attrs.d || '').matchAll(/M(-?[\d.]+) /g)].map((c) => Number(c[1])));
+      assert.ok(Math.max(...xs) - Math.min(...xs) > 1200 * 0.6, `${seed}: ${Math.min(...xs)}..${Math.max(...xs)}`);
+    }
+  });
+
   it('projects in perspective: nearer is larger', async () => {
     const { project } = await load();
     const centre = project({ x: 0, y: 0, z: 0 }, 1200, 320);
