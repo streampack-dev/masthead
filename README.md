@@ -41,7 +41,6 @@ only puts the art on its page and starts the runner.
 | `leaves` | November: maple, oak and elm leaves in autumn paints, swinging from side to side as they fall, piling up along the foot; now and then a gust lifts a few. |
 | `life` | Conway's Game of Life, reseeded when it settles. About one run in three colours each cell by its age, newborn to old. |
 | `lighthouse` | A lighthouse at night on a rocky headland at one end, the sea in lines along the foot, the lamp's beam slowly turning; stars come out and the fog lights as the beam passes. |
-| `livestock` | Sheep and cows grazing in a pasture, taking a few steps and looking up now and then. |
 | `manger` | Christmas Eve and Day: the stable at one end, still, with the child in the manger, Mary, Joseph, an ox and a donkey; above it the star, its light slowly breathing. |
 | `menorah` | Hanukkah: a menorah at one end, the shamash lit and then the night's candles, newest first, their flames flickering. |
 | `newscience` | Conway's Game of Life read as bits: every three cells across are an octal digit, drawn as one block in one of eight colours (one bit per colour channel; 000 blank). |

@@ -29,7 +29,6 @@ export var variants = {
   leaves: function () { return import('./variants/leaves.js'); },
   life: function () { return import('./variants/life.js'); },
   lighthouse: function () { return import('./variants/lighthouse.js'); },
-  livestock: function () { return import('./variants/livestock.js'); },
   manger: function () { return import('./variants/manger.js'); },
   menorah: function () { return import('./variants/menorah.js'); },
   newscience: function () { return import('./variants/newscience.js'); },

@@ -29,7 +29,6 @@ var BLURBS = {
   lander: 'Lunar Lander, flown by its autopilot: a slow descent, short burns, a gentle landing on the pad.',
   leaves: 'November: leaves swinging from side to side as they fall, piling up along the foot; now and then a gust.',
   lighthouse: 'A lighthouse at night on a rocky headland, its beam turning: swinging out across the sea and sky, flaring as it faces you. Click to swing the beam round to that side.',
-  livestock: 'Sheep and cows grazing in a pasture, taking a few steps and looking up now and then. Click to startle the nearest.',
   manger: 'Christmas: the stable, still, with the child in the manger; above it the star, its light slowly breathing.',
   life: "Conway's Game of Life, reseeded when it settles; about one run in three coloured by each cell's age. Click to plant a pattern.",
   menorah: 'Hanukkah: a menorah, the shamash lit and then the night\'s candles, newest first. Click for a breath of air across the flames.',
