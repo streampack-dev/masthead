@@ -10,6 +10,7 @@ var BLURBS = {
   circuit: 'Fireflies running the traces of a circuit board. Click to send a surge through it.',
   citydefense: 'The old missile-defense game, playing itself, slowly: trails from above, rings bursting, cities falling and rebuilt. Click to fire.',
   deadline: 'A writer at a desk, in the jerky style of cutout animation: frantic typing, thinking, coffee, and now and then a head on the keyboard.',
+  digraph: 'A directed graph turning slowly in space, a dot running along each arrow. Click to add points where you click; past forty it starts over.',
   drips: 'Wet paint in real colours along the top, a drip letting go now and then: fast at first, slowing and thickening to a round bead, and staying. Now and then a bead falls. When the masthead is well painted it fades and starts again. Click to splatter paint.',
   duel: 'Two fencers along the foot of the masthead, lunging, parrying and giving ground, back and forth, forever: no touches, no winner.',
   eyes: 'October: eyes in the dark, opening, blinking, glancing about, and closing again.',
@@ -51,6 +52,7 @@ var BLURBS = {
   truchet: 'Quarter-circle tiles winding paths across the masthead, one tile now and then easing round a quarter turn and rewiring them; now and then a glow runs along a path. Click to turn a tile, and its neighbours after it.',
   turkey: 'Thanksgiving Day: the hand turkey, traced round a hand and finished as children draw it.',
   water: 'A still surface, seen from just above, that drops land on now and then. Click to skip a stone.',
+  waves: 'Low swells rolling toward you, cresting softly, never breaking. Click to send a larger swell forward.',
   windfarm: 'Turbines along low hills, each turning at its own pace in a wind that rises and falls.'
 };
 

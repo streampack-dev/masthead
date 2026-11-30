@@ -21,6 +21,7 @@ only puts the art on its page and starts the runner.
 | `circuit` | Fireflies running the traces of a circuit board, moving by SVG alone. |
 | `citydefense` | Missile defense playing itself, slowly: trails from above, counter-missiles bursting into rings, cities falling and rebuilt. |
 | `deadline` | A writer at a desk on the left, in the jerky style of cutout animation: frantic typing, thinking, coffee, and now and then a head on the keyboard. |
+| `digraph` | A directed graph turning slowly in space, nearer points and arrows larger; a dot runs along each arrow. A click adds points where it lands. |
 | `drips` | Wet paint in real colours along the top edge, a drip letting go now and then: fast at first, slowing and thickening to a round bead, and staying; now and then a bead falls and spots the masthead lower down. When it's well painted the paint fades and a fresh band gathers. The colours are the paint palette (below). |
 | `duel` | Two fencers along the foot of the masthead, lunging, parrying and giving ground, back and forth: no touches, no winner. |
 | `eyes` | October: eyes in the dark, opening, blinking, glancing about, and closing again. |
@@ -62,6 +63,7 @@ only puts the art on its page and starts the runner.
 | `truchet` | Truchet tiles: quarter-circle arcs winding paths across the masthead, one tile at a time easing round a quarter turn and rewiring them; now and then a glow runs along a path. |
 | `turkey` | Thanksgiving Day: a pencil traces round a hand, the thumb for the head and the fingers for the tail, then adds the eye, beak, wattle, wing and legs, as children draw it. |
 | `water` | A still surface seen from just above; drops land and their rings spread and cross. |
+| `waves` | Low swells seen from a low angle, rolling toward you and cresting softly; they never break. |
 | `windfarm` | Turbines along low hills, each turning at its own pace in a wind that rises and falls. |
 
 Some are seasonal: they're picked at random only in their windows of the year (in the visitor's
