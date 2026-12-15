@@ -3,7 +3,7 @@
    one cell on; the edges wrap round. The two-state rule RL makes a disordered blob for about ten
    thousand steps, then builds the diagonal highway. About one run in three is in colour: it runs a
    rule of three or more states, each state one paint from the palette. A run has one to three
-   ants; after RUN frames a new run starts on a clean grid, in the same mode. A click puts a new
+   ants, starting beside the name rather than behind it; after RUN frames a new run starts on a clean grid, in the same mode. A click puts a new
    ant on the cell under it, facing up. The mode, rules and starts come from the seed, so
    ?ambientSeed=<n> replays a run. */
 
@@ -50,7 +50,8 @@ export function coloured(seed) {
 }
 
 /* Run [n] (from 0) of the masthead from [seed]: its rule, the two-state RL in monochrome, and its
-   ants, one to three, starting near the middle and facing any way. */
+   ants, one to three, each starting in the left or right fifth, clear of the name, and facing any
+   way. */
 export function plan(seed, n) {
   var rs = hash(seed + Math.imul(n || 0, 0x9e3779b1), 0x3c6ef372);
   function rand() { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 0x100000000; }
@@ -59,7 +60,7 @@ export function plan(seed, n) {
   var r = rand(), count = r < 0.5 ? 1 : r < 0.8 ? 2 : 3, ants = [];
   for (var k = 0; k < count; k++) {
     ants.push({
-      x: Math.floor(COLUMNS * (0.3 + rand() * 0.4)),
+      x: Math.floor(COLUMNS * ((rand() < 0.5 ? 0.06 : 0.8) + rand() * 0.14)),
       y: Math.floor(ROWS * (0.3 + rand() * 0.4)),
       dir: Math.floor(rand() * 4)
     });
