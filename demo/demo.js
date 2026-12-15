@@ -2,6 +2,7 @@
 import { DRAFTS, startMasthead, variants } from '../src/index.js';
 
 var BLURBS = {
+  ant: "Langton's ant: turn right on an empty cell, left on a set one, and flip it; a blob for ten thousand steps, then the highway. About one run in three in colour, with more states. Click to add an ant.",
   automaton: 'A one-dimensional cellular automaton drawn from the top down, a row a step: rule 30\'s chaos, rule 90\'s nested triangles, rule 110, and three-colour codes; about one run in three read as bits, as newscience is. Click to flip a cell and grow a pattern from it.',
   bats: 'October: bats flapping across in loose, wavering flight, now and then a little flock.',
   boids: 'Sixteen fireflies flocking. Click to send a hawk among them.',

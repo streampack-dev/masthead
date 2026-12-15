@@ -13,6 +13,7 @@ only puts the art on its page and starts the runner.
 
 | Name | What it is |
 |---|---|
+| `ant` | Langton's ant on a grid of cells: one to three ants turn right or left by each cell's state and flip it, a disordered blob for about ten thousand steps, then the diagonal highway. About one run in three is in colour, with a rule of three or more states, each in a paint from the palette. |
 | `automaton` | A one-dimensional cellular automaton drawn from the top down, a row a step, scrolling once the masthead is full: elementary rules such as 30, 90 and 110, and three-colour totalistic codes, in paints from the palette, each grown from a single cell anywhere across. A new rule takes over now and then. About one run in three reads its rows as bits, three cells to a block, as `newscience` does. |
 | `bats` | October: bats flapping across in loose, wavering flight, now and then a little flock. |
 | `boids` | Sixteen fireflies flocking. |
@@ -127,7 +128,7 @@ animation and its seed in the masthead's corner. Only the chosen animation's fil
    ```
 
    Some animations are in real colours rather than the theme's: `drips`, `newscience`, `leaves` and
-   `automaton` always, the baubles on the `firtree`, and `grid`, `harmonograph` and `life` in about
+   `automaton` always, the baubles on the `firtree`, and `ant`, `grid`, `harmonograph` and `life` in about
    one run in three, chosen from
    the seed. They use a paint palette, `--masthead-paint-1` to `--masthead-paint-9`, with defaults of artists' pigments (cadmium red,
    cadmium orange, cadmium yellow, sap green, viridian, cerulean, ultramarine, dioxazine violet,

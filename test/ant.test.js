@@ -134,9 +134,9 @@ describe('ant', () => {
   it('adds an ant where it is clicked', async () => {
     const { default: ant } = await load();
     const { layer, art } = run(ant, 50, { seed: 42 });
-    const before = find(layer, 'masthead-ant').length;
+    const before = find(layer, 'masthead-ant-walker').length;
     art.poke(600, 160, 50, 50 * art.interval);
-    const ants = find(layer, 'masthead-ant');
+    const ants = find(layer, 'masthead-ant-walker');
     assert.equal(ants.length, before + 1);
     const [x, y] = /translate\(([\d.]+) ([\d.]+)\)/.exec(ants.at(-1).attrs.transform).slice(1).map(Number);
     assert.ok(Math.abs(x - 600) < 12 && Math.abs(y - 160) < 12, `${x} ${y}`);
