@@ -1,6 +1,6 @@
 {
   "name": "@streampack-dev/masthead",
-  "version": "0.5.8",
+  "version": "0.6.0",
   "description": "The masthead animations for bytecode.news, for any front end",
   "license": "MIT",
   "type": "module",
