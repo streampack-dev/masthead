@@ -107,6 +107,13 @@ describe('ant', () => {
     assert.deepEqual([...counts].sort(), [1, 2, 3]);
   });
 
+  it('starts ants clear of the name', async () => {
+    const { COLUMNS, plan } = await load();
+    const xs = seeds.slice(0, 300).flatMap((s) => [0, 1, 2].flatMap((n) => plan(s, n).ants.map((a) => a.x)));
+    for (const x of xs) assert.ok(x < COLUMNS * 0.2 || x >= COLUMNS * 0.8, String(x));
+    assert.ok(xs.some((x) => x < COLUMNS / 2) && xs.some((x) => x > COLUMNS / 2));
+  });
+
   it('paints only coloured runs', async () => {
     const { coloured, default: ant } = await load();
     const plain = seeds.find((s) => !coloured(s)), bright = seeds.find(coloured);
