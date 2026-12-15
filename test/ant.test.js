@@ -108,10 +108,12 @@ describe('ant', () => {
   });
 
   it('starts ants clear of the name', async () => {
-    const { COLUMNS, plan } = await load();
-    const xs = seeds.slice(0, 300).flatMap((s) => [0, 1, 2].flatMap((n) => plan(s, n).ants.map((a) => a.x)));
-    for (const x of xs) assert.ok(x < COLUMNS * 0.2 || x >= COLUMNS * 0.8, String(x));
-    assert.ok(xs.some((x) => x < COLUMNS / 2) && xs.some((x) => x > COLUMNS / 2));
+    const { COLUMNS, ROWS, plan } = await load();
+    const { behindName } = await import('../src/name.js');
+    const ants = seeds.slice(0, 300).flatMap((s) => [0, 1, 2].flatMap((n) => plan(s, n).ants));
+    // In cells, as a share of the masthead: the area scales with it.
+    for (const a of ants) assert.ok(!behindName((a.x + 0.5) / COLUMNS, (a.y + 0.5) / ROWS, 1, 1), `${a.x} ${a.y}`);
+    assert.ok(ants.some((a) => a.x < COLUMNS / 2) && ants.some((a) => a.x > COLUMNS / 2));
   });
 
   it('paints only coloured runs', async () => {
