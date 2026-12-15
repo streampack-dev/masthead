@@ -13,6 +13,7 @@ only puts the art on its page and starts the runner.
 
 | Name | What it is |
 |---|---|
+| `ant` | Langton's ant on a grid of cells: one to three ants turn right or left by each cell's state and flip it, a disordered blob for about ten thousand steps, then the diagonal highway. About one run in three is in colour, with a rule of three or more states, each in a paint from the palette. |
 | `automaton` | A one-dimensional cellular automaton drawn from the top down, a row a step, scrolling once the masthead is full: elementary rules such as 30, 90 and 110, and three-colour totalistic codes, in paints from the palette, each grown from a single cell anywhere across. A new rule takes over now and then. About one run in three reads its rows as bits, three cells to a block, as `newscience` does. |
 | `bats` | October: bats flapping across in loose, wavering flight, now and then a little flock. |
 | `boids` | Sixteen fireflies flocking. |
@@ -127,7 +128,7 @@ animation and its seed in the masthead's corner. Only the chosen animation's fil
    ```
 
    Some animations are in real colours rather than the theme's: `drips`, `newscience`, `leaves` and
-   `automaton` always, the baubles on the `firtree`, and `grid`, `harmonograph` and `life` in about
+   `automaton` always, the baubles on the `firtree`, and `ant`, `grid`, `harmonograph` and `life` in about
    one run in three, chosen from
    the seed. They use a paint palette, `--masthead-paint-1` to `--masthead-paint-9`, with defaults of artists' pigments (cadmium red,
    cadmium orange, cadmium yellow, sap green, viridian, cerulean, ultramarine, dioxazine violet,
@@ -205,7 +206,9 @@ or from rules on `.masthead-<name>` in `masthead.css` using its `--_accent`, `--
 and `--_surface`, never fixed values, so they follow each site's theme. An animation in real
 colours takes them from the paint palette, `--_paint-1` to `--_paint-9`, by class: `drips` has
 its own, and the others use the shared `masthead-paint-fill-<n>` and `masthead-paint-stroke-<n>`
-at the foot of `masthead.css`, so a site can still change them. Add tests in
+at the foot of `masthead.css`, so a site can still change them. An animation that keeps clear of
+the name, or fades behind it, takes the name's area from `src/name.js`: an ellipse at the centre,
+with a scale for a wider or narrower gap. Add tests in
 `test/variants.test.js`: the fakes in `test/fake.js` run a variant without a browser.
 
 ## Working on it

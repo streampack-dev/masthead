@@ -1,0 +1,24 @@
+{
+  "comment": "The name's area on a 1200 x 320 masthead: an ellipse at (600, 160), 324 across and 96 down from its centre at scale 1.",
+  "behind": [
+    { "why": "the centre", "x": 600, "y": 160, "scale": 1, "behind": true },
+    { "why": "just inside the right end", "x": 923, "y": 160, "scale": 1, "behind": true },
+    { "why": "just outside the right end", "x": 925, "y": 160, "scale": 1, "behind": false },
+    { "why": "just inside the top", "x": 600, "y": 65, "scale": 1, "behind": true },
+    { "why": "just outside the top", "x": 600, "y": 63, "scale": 1, "behind": false },
+    { "why": "outside at scale 1", "x": 950, "y": 160, "scale": 1, "behind": false },
+    { "why": "inside at scale 1.1", "x": 950, "y": 160, "scale": 1.1, "behind": true },
+    { "why": "a corner of the old box is outside the ellipse", "x": 900, "y": 250, "scale": 1, "behind": false },
+    { "why": "the masthead's corner", "x": 0, "y": 0, "scale": 1, "behind": false }
+  ],
+  "box": [
+    { "why": "a strip at the left edge", "box": [0, 0, 100, 320], "scale": 1, "meets": false },
+    { "why": "a strip reaching the left end", "box": [250, 0, 300, 320], "scale": 1, "meets": true },
+    { "why": "a box in a corner, clear of the ellipse", "box": [880, 240, 1000, 320], "scale": 1, "meets": false },
+    { "why": "a box inside", "box": [500, 100, 700, 200], "scale": 1, "meets": true },
+    { "why": "a line across the middle", "box": [0, 150, 1200, 150], "scale": 1, "meets": true },
+    { "why": "a line along the top", "box": [0, 30, 1200, 30], "scale": 1, "meets": false },
+    { "why": "a line down through the right side", "box": [900, 0, 900, 320], "scale": 1, "meets": true },
+    { "why": "the same strip clear at scale 0.5", "box": [400, 0, 420, 320], "scale": 0.5, "meets": false }
+  ]
+}

@@ -3,6 +3,7 @@
    them is a class file's header, 0xCAFEBABE. Now and then an instruction is decoded beside its
    column, as a disassembler would show it. The rain is faint behind the name, and the glyphs keep
    their shape however the masthead is stretched. ?ambientSeed=<n> replays a run. */
+import { behindName } from '../name.js';
 
 /* Instructions as javac writes them: their bytes, and how javap would show them. */
 function op(bytes, text) { return { bytes: bytes, text: text }; }
@@ -54,10 +55,6 @@ export default function bytecode(layer, m) {
   function rand() { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 0x100000000; }
 
   // Behind the name, the rain is faint.
-  function behindName(x, y) {
-    var nx = (x - W / 2) / (W * 0.27), ny = (y - H / 2) / (H * 0.3);
-    return nx * nx + ny * ny < 1;
-  }
 
   var top = (H - ROWS * ROW_H) / 2 + ROW_H - 4;
   var stretch, count, spacing, columns;
@@ -86,7 +83,7 @@ export default function bytecode(layer, m) {
       var y = top + r * ROW_H;
       var t = m.el('text', { x: 0, y: y.toFixed(1), 'text-anchor': 'middle', 'class': 'masthead-bytecode-glyph', 'fill-opacity': 0 }, g);
       t.textContent = '';
-      cells.push({ el: t, opacity: 0, head: false, weight: behindName(x, y) ? 0.3 : 1 });
+      cells.push({ el: t, opacity: 0, head: false, weight: behindName(x, y, W, H) ? 0.3 : 1 });
     }
     var col = { x: x, g: g, cells: cells, head: 0, speed: 0, length: 0, wait: 0, program: 0, at: 0, last: null };
     columns.push(col);
@@ -191,7 +188,7 @@ export default function bytecode(layer, m) {
       var row = Math.floor(col.head);
       if (!col.last || row < 1 || row >= ROWS - 1) continue;
       var x = col.x + spacing * 0.6, y = top + row * ROW_H;
-      if (behindName(x, y) || x > W - 160) continue;
+      if (behindName(x, y, W, H) || x > W - 160) continue;
       noteText.textContent = col.last;
       note = { x: x, y: y, at: now };
       return;
