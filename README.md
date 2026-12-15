@@ -206,7 +206,9 @@ or from rules on `.masthead-<name>` in `masthead.css` using its `--_accent`, `--
 and `--_surface`, never fixed values, so they follow each site's theme. An animation in real
 colours takes them from the paint palette, `--_paint-1` to `--_paint-9`, by class: `drips` has
 its own, and the others use the shared `masthead-paint-fill-<n>` and `masthead-paint-stroke-<n>`
-at the foot of `masthead.css`, so a site can still change them. Add tests in
+at the foot of `masthead.css`, so a site can still change them. An animation that keeps clear of
+the name, or fades behind it, takes the name's area from `src/name.js`: an ellipse at the centre,
+with a scale for a wider or narrower gap. Add tests in
 `test/variants.test.js`: the fakes in `test/fake.js` run a variant without a browser.
 
 ## Working on it

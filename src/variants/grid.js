@@ -8,6 +8,7 @@
    clicked with a new line across it. About one run in three is in the movement's own colours
    instead: the blocks red, yellow and blue from the paint palette, the lines still the theme's. It
    all comes from the seed, so ?ambientSeed=<n> replays it. */
+import { meetsName } from '../name.js';
 export var MIN_W = 44, MIN_H = 26;
 var SLIDE = 45, GROW = 55, FADE = 75, REST_MIN = 90, REST_MAX = 180, MAX_CROSSING = 3, NEAR = 18;
 var KINDS = ['tint', 'hatch', 'strong', 'tint'];
@@ -23,7 +24,6 @@ export function coloured(seed) {
 }
 
 function ease(t) { return 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, t))); }
-function overlaps(a, b) { return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0; }
 
 /* A region's rectangle, from the lines (or the masthead's edges) that bound it. */
 export function box(node) { return { x0: node.x0.pos, x1: node.x1.pos, y0: node.y0.pos, y1: node.y1.pos }; }
@@ -34,21 +34,16 @@ export function span(line) {
     : { x0: line.lo.pos, x1: line.hi.pos, y0: line.pos, y1: line.pos };
 }
 
-/* Whether [line] passes through [area]. */
-export function crosses(line, area) {
-  var s = span(line);
-  return line.v ? s.x0 > area.x0 && s.x0 < area.x1 && s.y0 < area.y1 && s.y1 > area.y0
-    : s.y0 > area.y0 && s.y0 < area.y1 && s.x0 < area.x1 && s.x1 > area.x0;
-}
 
 export default function grid(layer, m) {
   var W = m.width, H = m.height;
   var rs = (m.seed() >>> 0) || 1;
   function rand() { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 0x100000000; }
 
-  // The name's band: only thin lines cross it, and no tone comes near it.
-  var NAME = { x0: W * 0.24, x1: W * 0.76, y0: H * 0.26, y1: H * 0.74 };
-  var CLEAR = { x0: W * 0.2, x1: W * 0.8, y0: H * 0.2, y1: H * 0.8 };
+  // The name's area: only thin lines cross it, and no tone comes near it (a wider gap, CLEAR).
+  var NAME = 1, CLEAR = 1.1;
+  function meets(b, scale) { return meetsName(b.x0, b.y0, b.x1, b.y1, W, H, scale); }
+  function crosses(line, scale) { return meets(span(line), scale); }
   var MAX_TONE = W * H * 0.09;
 
   var defs = m.el('defs');
@@ -130,11 +125,11 @@ export default function grid(layer, m) {
     return tones.every(function (t) { return held(t.leaf) && (!t.next || held(t.next)); });
   }
   /* Whether a toned leaf is still clear of the name, and not grown large. */
-  function held(leaf) { var b = box(leaf); return !overlaps(b, CLEAR) && b.x1 - b.x0 <= 340 && b.y1 - b.y0 <= 200; }
+  function held(leaf) { var b = box(leaf); return !meets(b, CLEAR) && b.x1 - b.x0 <= 340 && b.y1 - b.y0 <= 200; }
 
   /* A leaf to cut, the bigger the likelier, and those behind the name seldom. */
   function pickLeaf() {
-    var all = leaves(root), weights = all.map(function (l) { return Math.pow(area(l), 1.6) * (overlaps(box(l), NAME) ? 0.25 : 1); });
+    var all = leaves(root), weights = all.map(function (l) { return Math.pow(area(l), 1.6) * (meets(box(l), NAME) ? 0.25 : 1); });
     var total = weights.reduce(function (s, w) { return s + w; }, 0), r = rand() * total;
     for (var i = 0; i < all.length; i++) { r -= weights[i]; if (r <= 0) return all[i]; }
     return all[all.length - 1];
@@ -174,7 +169,7 @@ export default function grid(layer, m) {
      and apart from each other, as the coloured blocks are in the paintings. */
   function spots() {
     var out = [];
-    leaves(root).filter(function (l) { return !overlaps(box(l), CLEAR) && small(l); }).map(function (l) {
+    leaves(root).filter(function (l) { return !meets(box(l), CLEAR) && small(l); }).map(function (l) {
       var b = box(l), cx = (b.x0 + b.x1) / 2 / W - 0.5, cy = (b.y0 + b.y1) / 2 / H - 0.5;
       return { leaf: l, score: Math.abs(cx) * 1.2 + cy * 0.5 + Math.abs(cy) * 0.4 + rand() * 0.35 };
     }).sort(function (a, b) { return b.score - a.score; }).forEach(function (s) {
@@ -307,7 +302,7 @@ export default function grid(layer, m) {
     if (!tones.length) return false;
     var tone = tones[Math.floor(rand() * tones.length)];
     var near = leaves(root).filter(function (l) {
-      return adjacent(tone.leaf, l) && !toned(l) && !overlaps(box(l), CLEAR) && small(l) &&
+      return adjacent(tone.leaf, l) && !toned(l) && !meets(box(l), CLEAR) && small(l) &&
         tones.every(function (o) { return o === tone || !adjacent(o.leaf, l); });
     });
     if (!near.length) return false;

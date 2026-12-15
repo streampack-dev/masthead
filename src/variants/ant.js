@@ -6,12 +6,14 @@
    ants, starting beside the name rather than behind it; after RUN frames a new run starts on a clean grid, in the same mode. A click puts a new
    ant on the cell under it, facing up. The mode, rules and starts come from the seed, so
    ?ambientSeed=<n> replays a run. */
+import { behindName } from '../name.js';
 
 export var COLUMNS = 200;
 export var ROWS = 53;
 export var STEPS = 40; // ant steps per frame
 export var RUN = 1500; // frames before a new run
-export var MAX_ANTS = 8; // a click past this takes the oldest ant away
+export var MAX_ANTS = 8;
+export var CLEAR = 1.1; // the gap ants start from the name, as a scale of its area // a click past this takes the oldest ant away
 
 /* The rules of colour runs, each a letter for each state. Multi-state rules run only in colour:
    without colour, their states would look the same. */
@@ -50,7 +52,7 @@ export function coloured(seed) {
 }
 
 /* Run [n] (from 0) of the masthead from [seed]: its rule, the two-state RL in monochrome, and its
-   ants, one to three, each starting in the left or right fifth, clear of the name, and facing any
+   ants, one to three, each starting clear of the name's area (at scale CLEAR) and facing any
    way. */
 export function plan(seed, n) {
   var rs = hash(seed + Math.imul(n || 0, 0x9e3779b1), 0x3c6ef372);
@@ -59,11 +61,12 @@ export function plan(seed, n) {
   var rule = coloured(seed) ? RULES[Math.floor(rand() * RULES.length)] : 'RL';
   var r = rand(), count = r < 0.5 ? 1 : r < 0.8 ? 2 : 3, ants = [];
   for (var k = 0; k < count; k++) {
-    ants.push({
-      x: Math.floor(COLUMNS * ((rand() < 0.5 ? 0.06 : 0.8) + rand() * 0.14)),
-      y: Math.floor(ROWS * (0.3 + rand() * 0.4)),
-      dir: Math.floor(rand() * 4)
-    });
+    var x, y;
+    do {
+      x = Math.floor(COLUMNS * (0.06 + rand() * 0.88));
+      y = Math.floor(ROWS * (0.15 + rand() * 0.7));
+    } while (behindName((x + 0.5) / COLUMNS, (y + 0.5) / ROWS, 1, 1, CLEAR));
+    ants.push({ x: x, y: y, dir: Math.floor(rand() * 4) });
   }
   return { rule: rule, ants: ants };
 }

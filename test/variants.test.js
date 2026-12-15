@@ -14,6 +14,7 @@ import gravitywell, { CAP, KINDS as WELLS, NEAR as WELL_NEAR, camX, dip, height 
 import pumpkins, { FACES } from '../src/variants/pumpkins.js';
 import spider, { spider as spiderShape, web } from '../src/variants/spider.js';
 import { find, run, serialize } from './fake.js';
+import { meetsName } from '../src/name.js';
 import boids from '../src/variants/boids.js';
 import bytecode, { OCTOBER, PROGRAMS, STREAMS } from '../src/variants/bytecode.js';
 import circuit, { WIRES, along } from '../src/variants/circuit.js';
@@ -2197,12 +2198,11 @@ describe('the grid', () => {
         for (const t of tones) {
           if (t.attrs.opacity === '0' || t.attrs.x === undefined) continue;
           const x = Number(t.attrs.x), y = Number(t.attrs.y), w = Number(t.attrs.width), h = Number(t.attrs.height);
-          assert.ok(x >= 959.9 || x + w <= 240.1 || y >= 255.9 || y + h <= 64.1, `${seed} ${i} ${x} ${y} ${w} ${h}`);
+          // Clear of the name's area at a scale of 1.1, a little wider than the name.
+          assert.ok(!meetsName(x + 0.1, y + 0.1, x + w - 0.1, y + h - 0.1, 1200, 320, 1.1), `${seed} ${i} ${x} ${y} ${w} ${h}`);
         }
         for (const l of ends(layer)) {
-          const through = l.v
-            ? l.x1 > 288 && l.x1 < 912 && Math.min(l.y1, l.y2) < 236.8 && Math.max(l.y1, l.y2) > 83.2
-            : l.y1 > 83.2 && l.y1 < 236.8 && Math.min(l.x1, l.x2) < 912 && Math.max(l.x1, l.x2) > 288;
+          const through = meetsName(l.x1, l.y1, l.x2, l.y2, 1200, 320);
           if (through) assert.ok(l.cls.includes('masthead-grid-thin'), `${seed} ${i} ${l.cls}`);
         }
       }

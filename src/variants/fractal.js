@@ -1,6 +1,7 @@
 /* Fractal: a branching growth tracing round the name, resting when grown, then starting again, as
    on bytecode.news. ?ambientSeed=<n> replays a growth. A click sprouts a new root there, three
    tips branching out from it, and wakes a resting growth to grow it. */
+import { behindName, nameArea } from '../name.js';
 export default function fractal(layer, m) {
   // A growth that dies young, as many do in the bands above and below the name, rests only
   // briefly before the next starts (ui-pudl #98). It grows from ROOTS points spread round the
@@ -11,12 +12,10 @@ export default function fractal(layer, m) {
   function nextRandom(s) { return (Math.imul(s, 1664525) + 1013904223) >>> 0; }
   function unit(s) { return s / 0x100000000; }
   function norm(a) { return Math.atan2(Math.sin(a), Math.cos(a)); }
-  function excluded(x, y) {
-    var nx = (x - W / 2) / (W * 0.245), ny = (y - H / 2) / (H * 0.295);
-    return nx * nx + ny * ny < 1;
-  }
+  // Growth stops a little inside the name's area, and turns along its edge.
+  function excluded(x, y) { return behindName(x, y, W, H, 0.95); }
   function tangentNear(p, angle) {
-    var rx = W * 0.255, ry = H * 0.31;
+    var a = nameArea(W, H), rx = a.rx, ry = a.ry;
     var theta = Math.atan2((p.y - H / 2) / ry, (p.x - W / 2) / rx);
     var t = Math.atan2(ry * Math.cos(theta), -rx * Math.sin(theta)), back = norm(t + Math.PI);
     return Math.abs(norm(t - angle)) <= Math.abs(norm(back - angle)) ? t : back;
@@ -24,7 +23,7 @@ export default function fractal(layer, m) {
   function start(seed) {
     var rs = nextRandom(seed >>> 0 || 1);
     var first = unit(rs) * Math.PI * 2;
-    var rx = W * 0.265, ry = H * 0.325, tips = [], id = 1;
+    var around = nameArea(W, H, 1.05), rx = around.rx, ry = around.ry, tips = [], id = 1;
     for (var r = 0; r < ROOTS; r++) {
       rs = nextRandom(rs);
       // Evenly round the name, each nudged so the roots don't sit at fixed points.
@@ -109,11 +108,11 @@ export default function fractal(layer, m) {
     x = Math.min(W - EDGE - 1, Math.max(EDGE + 1, x));
     y = Math.min(H - EDGE - 1, Math.max(EDGE + 1, y));
     if (excluded(x, y)) {
-      var nx = (x - W / 2) / (W * 0.25), ny = (y - H / 2) / (H * 0.3);
+      var a = nameArea(W, H), nx = (x - a.cx) / a.rx, ny = (y - a.cy) / a.ry;
       if (nx === 0 && ny === 0) ny = -1;
       var k = Math.hypot(nx, ny);
-      x = W / 2 + nx / k * W * 0.26;
-      y = H / 2 + ny / k * H * 0.31;
+      x = a.cx + nx / k * a.rx;
+      y = a.cy + ny / k * a.ry;
     }
     var rs = nextRandom(state.random ^ Math.round(x * 31 + y));
     var first = unit(rs) * Math.PI * 2, id = state.nextId, burst = [];

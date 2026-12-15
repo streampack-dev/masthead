@@ -2,6 +2,7 @@
    at the name), and closing again to open somewhere else. Mostly around the edges, a few small
    ones nearer the name. The eyes and where they look come from the seed, so ?ambientSeed=<n>
    replays them. An October animation. */
+import { behindName } from '../name.js';
 export var PAIRS = 7;
 var OPENING = 8;
 
@@ -17,15 +18,13 @@ export function openness(age, life, blinks) {
   return o;
 }
 
+/* The gap eyes keep round the name, as a scale of its area. */
+var CLEAR = 1.1;
+
 export default function eyes(layer, m) {
   var W = m.width, H = m.height;
   var rs = (m.seed() >>> 0) || 1;
   function rand() { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 0x100000000; }
-
-  function behindName(x, y) {
-    var nx = (x - W / 2) / (W * 0.3), ny = (y - H / 2) / (H * 0.32);
-    return nx * nx + ny * ny < 1;
-  }
 
   var pairs = [];
   for (var k = 0; k < PAIRS; k++) {
@@ -42,9 +41,9 @@ export default function eyes(layer, m) {
   function place(p) {
     // Somewhere in the dark: mostly clear of the name; the few nearer it are small.
     var x, y, tries = 0;
-    do { x = 40 + rand() * (W - 80); y = 30 + rand() * (H - 60); } while (behindName(x, y) && rand() < 0.85 && tries++ < 20);
+    do { x = 40 + rand() * (W - 80); y = 30 + rand() * (H - 60); } while (behindName(x, y, W, H, CLEAR) && rand() < 0.85 && tries++ < 20);
     p.x = x; p.y = y;
-    p.size = behindName(x, y) ? 0.7 : 0.9 + rand() * 0.8;
+    p.size = behindName(x, y, W, H, CLEAR) ? 0.7 : 0.9 + rand() * 0.8;
     p.life = 120 + Math.floor(rand() * 160);
     p.age = 0;
     p.blinks = [];
